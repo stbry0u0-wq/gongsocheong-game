@@ -27,7 +27,7 @@
    - Branch: `main` / `/ (root)` 선택 → `Save`
 5. **주소 확인** — 1~3분 뒤 Pages 화면 위쪽에 주소가 뜹니다.
    `https://아이디.github.io/gongsocheong-game/`
-6. **미리보기 이미지 주소 고치기 (한 번만)** — 저장소에서 `index.html`을 열고 연필 아이콘(Edit)을 눌러,
+6. **미리보기 이미지 주소 (이미 stbry0u0-wq로 넣어 둠, 아이디·저장소 이름이 바뀌면 고치기)** — 저장소에서 `index.html`을 열고 연필 아이콘(Edit)을 눌러,
    `YOUR-ID` 두 군데를 내 GitHub 아이디로 바꾼 뒤 `Commit changes`
    - 이걸 해야 링크를 공유할 때 미리보기 이미지가 떠요. 게임 자체는 안 바꿔도 동작해요.
    - 저장소 이름을 다르게 지었다면 `gongsocheong-game`도 같이 바꿔 주세요.

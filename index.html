@@ -9,8 +9,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="사건은 어디로 가는가 · 공소청 기자단">
 <meta property="og:description" content="검찰청 폐지 후 바뀐 형사절차, 사건 배달 게임으로 3분 만에 익혀 보세요.">
-<meta property="og:image" content="https://YOUR-ID.github.io/gongsocheong-game/og-image.png">
-<meta property="og:url" content="https://YOUR-ID.github.io/gongsocheong-game/">
+<meta property="og:image" content="https://stbry0u0-wq.github.io/gongsocheong-game/og-image.png">
+<meta property="og:url" content="https://stbry0u0-wq.github.io/gongsocheong-game/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2314171c'/%3E%3Crect x='2' y='4' width='12' height='9' fill='%23d8c9a3'/%3E%3Crect x='2' y='4' width='6' height='2' fill='%23b5a47c'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23c4302b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -245,10 +245,22 @@ footer.band{padding-top:0;font-size:13px;color:var(--mute)}
 .ovdots{display:flex;gap:6px;flex:1}.ovdots i{width:18px;height:4px;background:#30353d}.ovdots i.on{background:#eceef1}
 .ovnav .btn{background:#eceef1;color:#15181d}.ovnav .btn.ghost{background:transparent;color:#eceef1;border-color:#3a3f48}
 .ovnav .btn[hidden]{display:none}
-body.coach .bld:not(:disabled) .pic::after{content:"";position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;border:3px solid #ff6b63;border-radius:50%;transform:translate(-50%,-50%);animation:ring2 1.3s ease-out infinite;pointer-events:none}
+body.retry .bld:not(:disabled):not(.wrong) .pic::after,body.hint .bld.ans .pic::after,body.coach .bld:not(:disabled) .pic::after{content:"";position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;border:3px solid #ff6b63;border-radius:50%;transform:translate(-50%,-50%);animation:ring2 1.3s ease-out infinite;pointer-events:none}
 @keyframes ring2{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}100%{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
 body.coach .keys{color:#ff6b63;font-weight:700}
 @media(prefers-reduced-motion:reduce){.scene .ring,body.coach .bld .pic::after{animation:none}}
+.bld.wrong{cursor:not-allowed}
+.bld.wrong svg{filter:grayscale(1) brightness(.55)}
+.bld.wrong .pic::before{content:"반려";position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-12deg);z-index:2;border:3px solid #ff6b63;color:#ff6b63;background:rgba(20,23,28,.75);font:900 clamp(13px,2.4vw,20px) "Gothic A1",sans-serif;padding:2px 8px;border-radius:3px;letter-spacing:.05em;white-space:nowrap}
+body.hint .bld:not(.ans) .pic::after{display:none}
+.tip{display:flex;align-items:center;gap:10px;margin-top:10px;background:#c4302b;color:#fff;border-radius:4px;padding:10px 14px;font-weight:900;font-size:16px;animation:tipin .35s ease-out}
+.tip .arw{font-size:20px;animation:nudge 1s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-4px)}}
+@keyframes tipin{from{opacity:0;transform:translateY(6px)}}
+.opt:disabled{cursor:not-allowed}
+.opt.hintme{border-color:#ff6b63;box-shadow:0 0 0 3px rgba(255,107,99,.25);animation:optp 1.2s ease-in-out infinite}
+@keyframes optp{50%{box-shadow:0 0 0 7px rgba(255,107,99,.08)}}
+@media(prefers-reduced-motion:reduce){.tip,.tip .arw,.opt.hintme{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -504,10 +516,12 @@ function intro(){
  document.getElementById('go').addEventListener('click',()=>{renderStep();});
 }
 function cur(){return CASES[ci].steps[si];}
+let misses=0;
+function clearRetry(){document.body.classList.remove('retry','hint');board.querySelectorAll('.bld').forEach(b=>b.classList.remove('wrong','ans','miss','hit'));}
 const isPhone=()=>matchMedia('(max-width:600px)').matches;
 function scrollCard(){const st=document.getElementById('street').offsetHeight;const y=card.getBoundingClientRect().top+scrollY-st-8;if(scrollY>y)scrollTo({top:y,behavior:'smooth'});}
 function renderStep(){
- const c=CASES[ci],s=cur();firstTry=true;
+ const c=CASES[ci],s=cur();firstTry=true;misses=0;clearRetry();
  const pct=Math.round(ci/CASES.length*100);
  card.innerHTML=`<div class="meta"><span class="pill">${mode==='y25'?'2025':'2026'}</span><span>${ci+1}/${CASES.length}</span><span class="prog"><i style="width:${pct}%"></i></span><span>★ ${score}</span></div>
  <div class="case"><div class="who-tag"><div class="face">${px(SPR.citizen)}</div><h2></h2></div><p class="d"></p></div>
@@ -540,14 +554,17 @@ function deliver(k){
  }else{
   if(npc){npc.classList.remove('shake');void npc.offsetWidth;npc.classList.add('shake');}
   else{el.classList.remove('miss');void el.offsetWidth;el.classList.add('miss');}
-  firstTry=false;say(k,short(k,s.stage,CASES[ci]),'no',3200);
+  firstTry=false;misses++;say(k,short(k,s.stage,CASES[ci]),'no',3200);
+  el.classList.add('wrong');el.disabled=true;document.body.classList.add('retry');
+  if(misses>=2){s.a[mode].forEach(a=>{const e=document.getElementById('b-'+a);if(e)e.classList.add('ans');});document.body.classList.add('hint');}
   bad(short(k,s.stage,CASES[ci]),why(k,s.stage,CASES[ci]));
  }
 }
 function pickO(k,btn){
  const s=cur();if(done())return;
  if(s.a[mode].includes(k)){btn.classList.add('ok');say(s.sp,'그 절차로 진행하겠습니다.','ok');good(s,'정답');}
- else{btn.classList.add('no');firstTry=false;
+ else{btn.classList.add('no');btn.disabled=true;firstTry=false;misses++;
+  if(misses>=2)card.querySelectorAll('.opt').forEach(b=>{if(s.a[mode].includes(b.dataset.k))b.classList.add('hintme');});
   const msg=s.opts.find(o=>o.k===k).no||'이 시대에는 맞지 않아요.';
   say(s.sp,'현행법상 불가능합니다.','no');bad(msg);}
 }
@@ -561,9 +578,12 @@ function pathsHTML(c){
  a.forEach((x,i)=>{if(x!==b[i])n++;});
  return `<div class="paths"><div class="ph">같은 사건, 두 개의 길<span>${n?`달라진 단계 ${n}곳`:'달라진 단계 없음'}</span></div>${row('y25',a)}${row('y26',b)}</div>`;
 }
-function bad(t,more){const fb=card.querySelector('#fb');fb.className='fb show bad';fb.innerHTML='<b class="r">반려</b><span class="one"></span>'+(more?'<details><summary>왜요?</summary><p></p></details>':'');fb.querySelector('.one').textContent=t;if(more)fb.querySelector('details p').textContent=more;
+function bad(t,more){const fb=card.querySelector('#fb');const st=cur();fb.className='fb show bad';
+ const tip=st.t==='who'?(misses>=2?'<span class="arw">↑</span>힌트! 반짝이는 건물을 누르세요':'<span class="arw">↑</span>다른 건물로 다시 배달하세요'):(misses>=2?'힌트! 반짝이는 답을 골라 보세요':'다른 답을 골라 보세요');
+ fb.innerHTML='<b class="r">반려</b><span class="one"></span>'+(more?'<details><summary>왜요?</summary><p></p></details>':'')+`<div class="tip">${tip}</div>`;fb.querySelector('.one').textContent=t;if(more)fb.querySelector('details p').textContent=more;
  if(isPhone()){fb.style.scrollMarginTop=(document.getElementById('street').offsetHeight+12)+'px';fb.scrollIntoView({behavior:'smooth',block:'nearest'});}}
 function good(s,head){
+ document.body.classList.remove('retry','hint');card.querySelectorAll('.opt').forEach(b=>{b.classList.remove('hintme');b.disabled=true;});
  if(firstTry)score++;tries++;
  const o=other(),same=JSON.stringify([...s.a[o]].sort())===JSON.stringify([...s.a[mode]].sort());
  const fb=card.querySelector('#fb');fb.className='fb show good';
