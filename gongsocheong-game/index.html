@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사건은 어디로 가는가</title>
+<meta name="description" content="2026년 10월 2일 검찰청 폐지, 무엇이 바뀌었을까? 사건 기록을 배달하며 공소청·중수청 시대의 달라진 형사절차를 배우는 공소청 기자단의 웹게임.">
+<meta name="theme-color" content="#14171c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="사건은 어디로 가는가 · 공소청 기자단">
+<meta property="og:description" content="검찰청 폐지 후 바뀐 형사절차, 사건 배달 게임으로 3분 만에 익혀 보세요.">
+<meta property="og:image" content="https://YOUR-ID.github.io/gongsocheong-game/og-image.png">
+<meta property="og:url" content="https://YOUR-ID.github.io/gongsocheong-game/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2314171c'/%3E%3Crect x='2' y='4' width='12' height='9' fill='%23d8c9a3'/%3E%3Crect x='2' y='4' width='6' height='2' fill='%23b5a47c'/%3E%3Crect x='9' y='8' width='3' height='3' fill='%23c4302b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 진지하고 절제된 공공 기록물. 설명은 정확하게, 장식은 최소로
+   IDEA: 밤의 관청가. 사건 기록을 든 배달부가 불 켜진 기관 사이를 오간다
+   PICTURE: 어두운 거리 위 네 기관 건물(불 켜진 창), 가로등, 픽셀 인물
+   COLOUR and TYPE: 깊은 차콜 바탕, 차가운 흰색, 강조는 도장 빨강 하나 / Gothic A1 900 + Noto Sans KR
+   LAYOUT: 상단 전폭 야간 거리(그림이자 버튼), 아래 기록지 카드, 끝에 비교표와 출처 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1013);--ink:light-dark(#15181d,#eceef1);--mute:light-dark(#5a6069,#9aa1ab);
+--band:#14171c;--bandInk:#eceef1;--road:#262a31;
+--card:light-dark(#ffffff,#171a1f);--line:light-dark(#dfe2e6,#2c3038);
+--ok:light-dark(#1d6b48,#5fc28f);--no:#c4302b;--soft:light-dark(#f3f4f6,#1f232a);--red:#c4302b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gothic A1","Noto Sans KR",sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandInk);padding-bottom:0;position:relative;overflow:hidden;
+ background-image:radial-gradient(ellipse 60% 50% at 70% 0%,rgba(120,140,170,.16),transparent 70%),linear-gradient(#0f1216,#1b1f25)}
+.street{background:#1b1f25;color:var(--bandInk);padding:8px max(5vw,16px) 18px;border-bottom:1px solid #2c3038}
+.keys .tp{display:none}
+.powersec{background:#1b1f25;color:var(--bandInk);padding:18px max(5vw,16px) 0}
+.phead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:14px;color:#9aa1ab;margin-bottom:10px}
+.phead b{color:#eceef1;font-size:15px}.phead em{font-style:normal;color:#ff6b63;font-weight:700}
+.powers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,24px);align-items:end}
+.pcol{display:flex;flex-direction:column-reverse;align-items:center;gap:5px;min-height:30px;padding-bottom:4px;border-bottom:1px dashed #3a3f48}
+.chip{display:inline-block;max-width:100%;text-align:center;background:#262b33;color:#dfe3e8;border:1.5px solid #3f4550;border-radius:3px;padding:3px 8px;font:700 13px/1.3 "Noto Sans KR",sans-serif;will-change:transform}
+.chip.chg{border-color:#e5483f;color:#fff;background:#3a1f1f}
+.chip.x{text-decoration:line-through;opacity:.55}
+.pcol .empty{font-size:12px;color:#6b727c}
+.paths{margin-top:14px;border:1px solid var(--line);border-radius:3px;padding:14px 14px 10px;background:var(--card)}
+.paths .ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:900;margin-bottom:10px}
+.paths .ph span{font-weight:700;color:var(--red);font-size:14px}
+.path{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:start;margin-bottom:8px}
+.path .yr{font-weight:900;font-size:14px;padding-top:5px;color:var(--mute)}
+.path.now .yr{color:var(--ink)}
+.path ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
+.path li{background:var(--soft);border:1.5px solid transparent;border-radius:3px;padding:4px 9px;font-size:14px;font-weight:700}
+.path li.diff{border-color:var(--red);color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card))}
+.path li.ar{background:none;padding:0 2px;color:var(--mute);font-weight:400}
+.cmp.diff strong{color:var(--red)}
+.qcall{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--soft);border-left:4px solid var(--red);padding:14px 16px;margin:4px 0 18px;border-radius:2px}
+.qcall .face{background:#1f232a;border-radius:3px;padding:6px 8px 4px}
+.qcall b{display:block;font-size:17px}.qcall span{color:var(--mute);font-size:14px}
+.quiz .stage{display:grid;grid-template-columns:clamp(84px,14vw,120px) minmax(0,1fr);gap:18px;align-items:end;margin:8px 0 16px}
+.quiz .guide{background:#1b1f25;border-radius:4px;padding:14px 14px 8px;position:relative}
+.quiz .guide .px{width:100%}
+.quiz .guide.ok .px{animation:jump .5s ease-in-out 2}.quiz .guide.no .px{animation:nope .45s}
+.quiz .gname{display:block;text-align:center;font-size:12px;color:#9aa1ab;margin-top:4px}
+.qbub{position:relative;background:var(--soft);border-radius:4px;padding:16px 18px;font-size:18px;font-weight:900;line-height:1.45;align-self:center}
+.qbub::before{content:"";position:absolute;left:-12px;bottom:22px;border:7px solid transparent;border-right:12px solid var(--soft)}
+.qbub small{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.qbub .exp{display:block;font-size:15.5px;font-weight:500;margin-top:8px;color:var(--ink)}
+.qbub.ok{box-shadow:inset 4px 0 0 var(--ok)}.qbub.no{box-shadow:inset 4px 0 0 var(--red)}
+.qbub .vd{display:block;font-size:15px;margin-top:10px}
+.qbub.ok .vd{color:var(--ok)}.qbub.no .vd{color:var(--red)}
+.qdots{display:flex;gap:6px;margin:0 0 4px}.qdots i{width:22px;height:4px;background:var(--line)}.qdots i.on{background:var(--ink)}.qdots i.g{background:var(--ok)}.qdots i.b{background:var(--red)}
+body.qm .street{position:static}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;color:#9aa1ab;margin-bottom:8px}
+.eyebrow i{display:inline-block;width:10px;height:10px;background:var(--red);border-radius:50%}
+.top{padding-bottom:6px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,52px)}
+.sub{margin:10px 0 0;font-size:16px;max-width:58ch;color:#b7bdc6}
+.mode{display:flex;border:1px solid #3a3f48;border-radius:6px;padding:3px}
+.mode button{border:0;background:transparent;color:#9aa1ab;font:700 15px "Noto Sans KR",sans-serif;padding:10px 16px;border-radius:4px;cursor:pointer;min-height:44px}
+.mode button[aria-pressed=true]{background:#eceef1;color:#15181d}
+.mode button:focus-visible{outline:2px solid #eceef1;outline-offset:2px}.bld:focus-visible{outline-color:#eceef1}
+.bld:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.board{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,24px);padding:22px 0 8px}
+.board::before{content:"";position:absolute;left:4%;right:4%;top:58%;height:18px;background:var(--road);border-radius:9px;
+background-image:repeating-linear-gradient(90deg,transparent 0 22px,rgba(220,225,232,.35) 22px 36px);box-shadow:0 18px 40px rgba(0,0,0,.35);background-size:100% 3px;background-position:0 50%;background-repeat:no-repeat}
+.bld{position:relative;border:0;background:transparent;padding:0;cursor:pointer;color:inherit;font:inherit;text-align:center;border-radius:14px;transition:transform .15s}
+.bld:hover:not(:disabled){transform:translateY(-3px)}
+.bld svg{display:block;width:100%;height:auto;max-height:170px}
+.bld .nm{display:block;font:700 clamp(13px,1.8vw,17px)/1.25 "Noto Sans KR",sans-serif;margin-top:4px}
+.bld .ns{display:none}
+.bld .tg{display:block;font-size:13px;color:#8d949e}
+.bld:disabled{cursor:not-allowed}
+.bld.off svg{filter:grayscale(1) brightness(.6);opacity:.45}
+.bld.hit svg{animation:pop .5s}
+.bld.miss{animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pic{position:relative}
+.px{display:block;shape-rendering:crispEdges;image-rendering:pixelated}
+.npc{position:absolute;right:2%;bottom:0;width:clamp(22px,3.2vw,33px);z-index:1;animation:bob 1.2s steps(2) infinite}
+.npc.shake{animation:nope .45s}
+.npc.jump,.cour.jump .flip{animation:jump .5s ease-in-out 3}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes nope{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes jump{50%{transform:translateY(-14px)}}
+.bub{position:absolute;left:50%;bottom:100%;transform:translate(-50%,6px) scale(.9);opacity:0;pointer-events:none;z-index:4;
+ background:#eceef1;color:#15181d;border-left:4px solid #5a6069;border-radius:2px;padding:7px 11px;font:700 14px/1.4 "Noto Sans KR",sans-serif;width:max-content;max-width:min(210px,44vw);text-align:left;
+ box-shadow:0 8px 20px rgba(0,0,0,.45);transition:opacity .15s,transform .15s}
+.bub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#eceef1}
+.bub.on{opacity:1;transform:translate(-50%,-2px) scale(1)}
+.bub.no{border-left-color:#c4302b}.bub.ok{border-left-color:#5fc28f}
+.cour{position:absolute;left:0;top:0;width:clamp(26px,3.6vw,38px);z-index:3;pointer-events:none;transition-property:transform;transition-timing-function:linear}
+.cour .flip{position:relative}
+.cour .f1{position:absolute;inset:0;opacity:0}
+.cour.walk .f0{animation:wk .28s steps(1) infinite}
+.cour.walk .f1{animation:wk .28s steps(1) infinite -.14s}
+@keyframes wk{0%{opacity:1}50%{opacity:0}}
+.cour .shadow{position:absolute;left:10%;right:10%;bottom:-3px;height:5px;border-radius:50%;background:rgba(0,0,0,.2)}
+.keys{font-size:13px;color:#8d949e;margin-top:10px}
+.keys kbd{display:inline-block;border:2px solid currentColor;border-radius:4px;padding:0 5px;font:700 12px "Noto Sans KR",sans-serif;margin:0 1px}
+.talk{display:flex;gap:14px;align-items:flex-end;margin:4px 0 10px}
+.talk .face{flex:none;width:52px;background:#1f232a;border-radius:3px;padding:6px 8px 4px}
+.talk .say{position:relative;background:var(--soft);border-radius:2px;border-left:4px solid var(--ink);padding:10px 14px;font-weight:700;font-size:17px}
+.talk .say small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.who-tag{display:flex;gap:10px;align-items:center}
+.who-tag .face{width:34px;flex:none;background:#1f232a;padding:4px 5px 2px;border-radius:3px}
+main.band{padding-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:4px;padding:clamp(18px,3vw,30px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--mute);font-size:14px;margin-bottom:10px}
+.pill{display:inline-block;background:var(--soft);border-radius:3px;padding:2px 10px;font-weight:700;color:var(--ink);font-size:13px}
+.prog{flex:1 1 140px;height:4px;background:var(--soft);border-radius:0;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);transition:width .4s}
+.case h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}
+.case p.d{margin:0 0 16px;color:var(--mute);max-width:66ch}
+.q{font-weight:900;font-size:19px;margin:0 0 6px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 12px}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 16px/1.45 "Noto Sans KR",sans-serif;text-align:left;padding:12px 16px;border-radius:4px;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.opt.no{border-color:var(--no);opacity:.75}
+.fb{margin-top:16px;border-radius:2px;border-left:4px solid var(--line);padding:14px 16px;background:var(--soft);display:none}
+.fb.show{display:block}
+.fb b.r{display:block;font-size:15px;margin-bottom:2px}
+.fb.good{border-left-color:var(--ok)}.fb.bad{border-left-color:var(--no)}.fb.good b.r{color:var(--ok)}.fb.bad b.r{color:var(--no)}
+.fb .one{display:block;font-size:17px;font-weight:700}
+.fb details{margin-top:8px;font-size:14px;color:var(--mute)}.fb summary{cursor:pointer;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.fb details p{margin:4px 0 0;line-height:1.6}
+.fb .cmp{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:15px;color:var(--mute)}
+.fb .cmp strong{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:0;background:var(--ink);color:var(--bg);font:700 16px "Noto Sans KR",sans-serif;padding:12px 22px;border-radius:4px;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.stamp{display:inline-block;transform:rotate(-4deg);border:3px double var(--red);color:var(--red);font:900 clamp(24px,4vw,34px) "Gothic A1",sans-serif;padding:6px 18px;border-radius:2px;margin:6px 0 14px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:700}
+td:first-child{font-weight:700;white-space:nowrap}
+.debate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.debate div{background:var(--soft);border-radius:2px;border-top:3px solid var(--mute);padding:14px 16px;font-size:15px}
+.debate b{display:block;margin-bottom:4px}
+h3{font-size:22px;margin-top:26px}
+.src{font-size:14px;color:var(--mute);margin-top:22px}
+.src a{color:inherit}
+.src ul{padding-left:18px;margin:6px 0}
+footer.band{padding-top:0;font-size:13px;color:var(--mute)}
+@media(max-width:600px){
+ .qcall{grid-template-columns:44px minmax(0,1fr)}.qcall .btn{grid-column:1/-1}
+ .quiz .stage{grid-template-columns:72px minmax(0,1fr);gap:14px}.qbub{font-size:16.5px;padding:14px}
+ .powersec{padding:14px 10px 0}.phead{font-size:12.5px}.phead b{font-size:14px;width:100%}
+ .powers{gap:6px}.chip{font-size:11px;padding:2px 4px;border-radius:2px}
+ .path li{font-size:12.5px;padding:3px 6px}.path ol{gap:4px 2px}.path li.ar{padding:0}.path{grid-template-columns:2.8em minmax(0,1fr);gap:6px}
+ header.band{padding:16px 16px 0;background-image:linear-gradient(#0f1216,#1b1f25)}
+ h1{font-size:28px}
+ .eyebrow{font-size:13px;margin-bottom:4px}
+ .sub{display:none}
+ .top{gap:12px;margin-bottom:0;padding-bottom:10px}
+ .top>div:first-child{width:100%}
+ .help{position:absolute;right:16px;top:12px;min-height:34px;padding:4px 10px;font-size:13px}
+ .mode{width:100%}.mode button{flex:1;padding:10px 6px;font-size:14px}
+ .street{position:sticky;top:0;z-index:20;padding:52px 10px 8px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+ .board{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0}
+ .board::before{top:auto;bottom:34px;left:0;right:0;height:10px}
+ .bld svg{max-height:70px}
+ .bld .nl,.bld .tg{display:none}.bld .ns{display:inline}
+ .bld .nm{font-size:13px;margin-top:2px}
+ .npc{width:15px;right:-2px}
+ .cour{width:17px}
+ .bub{font-size:12.5px;max-width:46vw;padding:5px 8px}
+ #b-police .bub{left:0;transform:translate(0,6px)}#b-police .bub.on{transform:translate(0,-2px)}#b-police .bub::after{left:24px}
+ #b-court .bub{left:auto;right:0;transform:translate(0,6px)}#b-court .bub.on{transform:translate(0,-2px)}#b-court .bub::after{left:auto;right:18px}
+ .keys{margin:6px 0 0;text-align:center;font-size:12px}.keys .kb{display:none}.keys .tp{display:inline}
+ main.band{padding:14px 12px 24px}
+ .card{padding:16px 16px 20px}
+ .case h2{font-size:23px}
+ .case p.d{font-size:15px;margin-bottom:12px}
+ .q{font-size:17px}
+ .opt{min-height:54px;font-size:15.5px;padding:12px 14px}
+ .fb{scroll-margin-top:190px}
+ .fb .row .btn,.row .btn{flex:1 1 100%;min-height:52px}
+ .talk{gap:10px}.talk .face{width:42px}.talk .say{font-size:15.5px}
+ .debate{grid-template-columns:minmax(0,1fr)}
+ .stamp{margin-top:2px}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--mute);font-weight:700}
+ footer.band{padding:0 16px 24px}
+}
+
+@media(prefers-reduced-motion:reduce){.npc,.cour .f0,.cour .f1,.npc.jump{animation:none!important}.cour,.prog i{transition:none}.bld.hit svg,.bld.miss{animation:none}}
+.help{border:1px solid #3a3f48;background:transparent;color:#cfd4da;font:700 14px "Noto Sans KR",sans-serif;border-radius:4px;padding:8px 12px;min-height:40px;cursor:pointer}
+.help:focus-visible{outline:2px solid #eceef1;outline-offset:2px}
+.ov{position:fixed;inset:0;z-index:100;background:rgba(8,10,13,.82);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
+.ov[hidden]{display:none}
+.ovc{width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#171a1f;color:#eceef1;border:1px solid #2c3038;border-top:4px solid var(--red);border-radius:4px;padding:22px clamp(16px,4vw,28px) 18px}
+.ovtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#9aa1ab;margin-bottom:12px}
+.ovtop button{background:none;border:0;color:#9aa1ab;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;min-height:40px;padding:0 4px}
+.scene{background:#f6f2e7 repeating-linear-gradient(transparent 0 27px,#e3dccb 27px 28px);border-radius:6px;min-height:178px;padding-top:26px!important;box-shadow:0 6px 0 #d8cfb9;display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,16px);padding:16px 12px;flex-wrap:wrap;position:relative}
+.scene::before{content:"";position:absolute;left:14px;right:14px;top:8px;height:10px;background:radial-gradient(circle,#2a2f38 3px,transparent 4px) 0 0/22px 10px repeat-x}
+.scene .tag{position:absolute;right:10px;top:22px;background:#c4302b;color:#fff;font:900 11px "Noto Sans KR",sans-serif;padding:2px 7px;border-radius:2px;transform:rotate(3deg)}
+.scene .mb{width:clamp(58px,15vw,84px);text-align:center;font-size:12.5px;font-weight:700;color:#2b2f36}
+.scene .mb svg{display:block;width:100%;height:auto}
+.scene .mb small{display:block;font-weight:700;color:#c4302b;font-size:11.5px}
+.scene .ar{font-size:24px;color:#ff6b63;font-weight:900}
+.scene .x{position:relative}.scene .x::after{content:"";position:absolute;left:4%;right:4%;top:42%;height:4px;background:#c4302b;transform:rotate(-14deg)}
+.scene .sp{width:44px}
+.scene .ring{position:absolute;inset:-6px;border:3px solid #ff6b63;border-radius:50%;animation:ring 1.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.scene .fopt{border:2px solid #c9c1ad;border-radius:4px;padding:8px 12px;font-size:14px;font-weight:700;background:#fff;color:#2b2f36}
+.scene .fopt.on{border-color:#1d6b48;color:#1d6b48}
+.scene .col{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.scene .fmode{display:flex;background:#2a2f38;border:1px solid #3a3f48;border-radius:6px;padding:3px}.scene .fmode span{padding:8px 12px;font-size:14px;font-weight:700;color:#9aa1ab;border-radius:4px}.scene .fmode span.on{background:#eceef1;color:#15181d}
+.scene .star{font:900 22px "Gothic A1",sans-serif;color:#1d6b48}
+.gtalk{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:end;margin-top:16px}
+.gtalk .gf{background:#1f232a;border-radius:4px;padding:8px 10px 4px;animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{0%,70%,100%{transform:none}80%{transform:translateY(-5px)}90%{transform:translateY(0)}}
+.gtalk .gf .px{width:100%}
+.gbub{position:relative;background:#eceef1;color:#15181d;border-radius:4px;padding:14px 16px;font-size:17px;font-weight:700;line-height:1.5}
+.gbub::before{content:"";position:absolute;left:-12px;bottom:18px;border:7px solid transparent;border-right:12px solid #eceef1}
+.gbub small{display:block;font-size:12.5px;color:#5a6069;font-weight:700;margin-bottom:2px}
+.gbub b{color:#c4302b}
+.ovnav{display:flex;align-items:center;gap:10px;margin-top:18px}
+.ovdots{display:flex;gap:6px;flex:1}.ovdots i{width:18px;height:4px;background:#30353d}.ovdots i.on{background:#eceef1}
+.ovnav .btn{background:#eceef1;color:#15181d}.ovnav .btn.ghost{background:transparent;color:#eceef1;border-color:#3a3f48}
+.ovnav .btn[hidden]{display:none}
+body.coach .bld:not(:disabled) .pic::after{content:"";position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;border:3px solid #ff6b63;border-radius:50%;transform:translate(-50%,-50%);animation:ring2 1.3s ease-out infinite;pointer-events:none}
+@keyframes ring2{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}100%{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
+body.coach .keys{color:#ff6b63;font-weight:700}
+@media(prefers-reduced-motion:reduce){.scene .ring,body.coach .bld .pic::after{animation:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <div class="eyebrow"><i></i>2026년 10월 2일, 검찰청 폐지</div>
+    <h1>사건은 어디로 가는가</h1>
+    <p class="sub">시대를 바꿔 같은 사건의 경로를 비교해 보세요.</p>
+   </div>
+   <button class="help" id="help" aria-label="게임 방법 보기">? 게임 방법</button>
+   <div class="mode" role="group" aria-label="시대 선택">
+    <button id="m25" aria-pressed="false">2025 검찰청 시대</button>
+    <button id="m26" aria-pressed="true">2026 공소청 시대</button>
+   </div>
+  </div>
+ </div>
+</header>
+<section class="powersec" aria-label="권한 지도">
+ <div class="wrap">
+  <div class="phead"><b>권한 지도</b><span><em>빨간 테두리</em> = 바뀐 권한</span></div>
+  <div class="powers" id="powers"></div>
+ </div>
+</section>
+<section class="street" id="street" aria-label="기관 거리">
+ <div class="wrap">
+  <div class="board" id="board">
+   <div class="cour" id="cour"><div class="flip" id="flip"></div><div class="shadow"></div></div>
+  </div>
+  <p class="keys"><span class="kb">건물을 눌러 배달 · <kbd>←</kbd><kbd>→</kbd> 걷기 <kbd>Enter</kbd> 배달</span><span class="tp">건물을 눌러 배달</span></p>
+ </div>
+</section>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovq" hidden>
+ <div class="ovc">
+  <div class="ovtop"><span id="ovn"></span><button id="ovskip">건너뛰기</button></div>
+  <div class="scene" id="ovscene"></div>
+  <div class="gtalk"><div class="gf" id="ovface"></div><div class="gbub"><small>공소청 기자단</small><span id="ovq"></span></div></div>
+  <div class="ovnav"><div class="ovdots" id="ovdots"></div><button class="btn ghost" id="ovprev">이전</button><button class="btn" id="ovnext">다음</button></div>
+ </div>
+</div>
+<main class="band"><div class="wrap"><div class="card" id="card" aria-live="polite"></div></div></main>
+<footer class="band"><div class="wrap">가상 사례로 만든 교육용 게임 · 실제 관할은 법령에 따라 다를 수 있음 · 2026년 12월 기준</div></footer>
+
+<script>
+{
+const LIT=(i)=>[1,0,1,1,0,1,0,0,1,1,0,1,1,0,1,0][i%16]?'#f3e7b3':'#2a2f38';
+const lamp=(x)=>`<g><rect x="${x}" y="70" width="2" height="70" fill="#3a3f48"/><rect x="${x-5}" y="66" width="12" height="4" rx="1" fill="#4a505a"/><ellipse cx="${x+1}" cy="72" rx="10" ry="4" fill="#f3e7b3" opacity=".25"/></g>`;
+const ART={
+police:(c)=>`<svg viewBox="0 0 160 150"><ellipse cx="80" cy="142" rx="66" ry="6" fill="#000" opacity=".4"/><rect x="22" y="48" width="116" height="92" fill="${c}"/><rect x="22" y="48" width="116" height="6" fill="#fff" opacity=".12"/><rect x="128" y="48" width="10" height="92" fill="#000" opacity=".25"/>${[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${34+k*24}" y="${66+r*20}" width="14" height="11" fill="${LIT(r*4+k)}"/>`).join('')).join('')}<rect x="66" y="112" width="28" height="28" fill="#f3e7b3" opacity=".85"/><rect x="78" y="18" width="2" height="30" fill="#6b7280"/><path d="M80 18h22v14H80z" fill="#c4302b" opacity=".9"/></svg>`,
+nbi:(c)=>`<svg viewBox="0 0 160 150"><ellipse cx="80" cy="142" rx="66" ry="6" fill="#000" opacity=".4"/><rect x="30" y="16" width="100" height="124" fill="${c}"/><rect x="30" y="16" width="100" height="6" fill="#fff" opacity=".12"/><rect x="120" y="16" width="10" height="124" fill="#000" opacity=".25"/>${[0,1,2,3,4].map(r=>[0,1,2].map(k=>`<rect x="${42+k*26}" y="${30+r*16}" width="16" height="9" fill="${LIT(r*3+k+5)}"/>`).join('')).join('')}<rect x="64" y="112" width="32" height="28" fill="#f3e7b3" opacity=".85"/></svg>`,
+pros:(c)=>`<svg viewBox="0 0 160 150"><ellipse cx="80" cy="142" rx="66" ry="6" fill="#000" opacity=".4"/><rect x="18" y="58" width="124" height="82" fill="${c}"/><path d="M12 62 80 26 148 62Z" fill="${c}"/><path d="M12 62 80 26 148 62Z" fill="#000" opacity=".3"/><rect x="132" y="58" width="10" height="82" fill="#000" opacity=".25"/>${[0,1].map(r=>[0,1,2,3].map(k=>`<rect x="${30+k*28}" y="${76+r*22}" width="16" height="12" fill="${LIT(r*4+k+2)}"/>`).join('')).join('')}<rect x="66" y="112" width="28" height="28" fill="#f3e7b3" opacity=".85"/><g transform="translate(80 48)" stroke="#d6d9de" stroke-width="2" fill="none"><path d="M0-8V6M-12-4H12"/><path d="M-16 4l4-8 4 8z M8 4l4-8 4 8z" fill="#d6d9de"/></g></svg>`,
+court:(c)=>`<svg viewBox="0 0 160 150"><ellipse cx="80" cy="142" rx="66" ry="6" fill="#000" opacity=".4"/><rect x="20" y="62" width="120" height="66" fill="#f3e7b3" opacity=".22"/><path d="M14 52 80 16 146 52Z" fill="${c}"/><rect x="18" y="52" width="124" height="10" fill="${c}"/>${[0,1,2,3,4].map(k=>`<rect x="${26+k*24}" y="66" width="12" height="60" fill="${c}"/><rect x="${26+k*24}" y="66" width="3" height="60" fill="#fff" opacity=".14"/>`).join('')}<rect x="12" y="126" width="136" height="14" fill="${c}"/><rect x="12" y="126" width="136" height="3" fill="#fff" opacity=".14"/></svg>`
+};
+// ---- 픽셀 캐릭터 ----
+const HEAD=["..SSSSSS..","..SKSSKS..","..SSSSSS..","...SMMS..."];
+const LEGS=[["..LL..LL..","..LL..LL..",".FFF..FFF."],["..LLL.LL..",".LL....LL.",".FF....FF."]];
+function rows(o,f=0){const r=[o.r0,o.r1,...(o.head||HEAD),o.r6||"..UUUUUU..",o.r7||".UUUUUUUU.",o.r8||".SUUUUUUS.",o.r9||"..UUUUUU..",o.r10||"..LLLLLL..",...(o.legs||LEGS[f])];return r;}
+function px(o,f=0){const r=rows(o,f);let out='';r.forEach((ln,y)=>{[...ln].forEach((ch,x)=>{const c=o.p[ch]||BASEP[ch];if(c)out+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`;});});
+ return `<svg class="px" viewBox="0 0 10 14" aria-hidden="true">${out}</svg>`;}
+const BASEP={S:'#f5c9a0',K:'#1b1b1b',M:'#d9776b',F:'#2b2b2b',W:'#ffffff'};
+const SPR={
+ cour:{r0:"..TTTTTT..",r1:".TTTTTTTTA",r7:".UUUUUEEEE",r8:".SUUUUEDDE",r9:"..UUUUEEEE",p:{T:'#3a3f48',A:'#2a2f38',U:'#8a6f4d',L:'#2a2f38',E:'#d8c9a3',D:'#c4302b'}},
+ police:{r0:"..TTTTTT..",r1:".TTTAATTT.",r7:".UUAUUUUU.",p:{T:'#1e3a8a',A:'#facc15',U:'#2563eb',L:'#1e3a8a'}},
+ nbi:{r0:"..HHHHHH..",r1:".HHHHHHHH.",head:["..SSSSSS..","..GGSSGG..","..SSSSSS..","...SMMS..."],r6:"..UUWWUU..",r7:".UUUWWUUU.",p:{H:'#3b2a20',G:'#111827',U:'#0e8a6a',L:'#374151'}},
+ pros:{r0:"..HHHHHH..",r1:".HHHHHHHH.",r6:"..UUWWUU..",r7:".UUUAAUUU.",p:{H:'#1b1b1b',U:'#262626',A:'#c0262d',L:'#262626'}},
+ court:{r0:"..HHHHHH..",r1:".HHHHHHHH.",r6:"..UUWWUU..",r10:"..UUUUUU..",legs:[".UUUUUUUU.",".UUUUUUUU.","..FF..FF.."],p:{H:'#9ca3af',U:'#111111',L:'#111111'}},
+ guide:{r0:"..HHHHHH..",r1:".HHHHHHHH.",head:[".HSSSSSSH.",".HSKSSKSH.",".HSSSSSSH.","..HSMMSH.."],r6:"..UUWWUU..",r7:".UUUAUUUU.",legs:[".LLLLLLLL.","..LL..LL..",".FFF..FFF."],p:{H:'#2b1d16',U:'#3a4a63',A:'#c4302b',L:'#2a2f38'}},
+ reporter:{r0:"..BBBBBB..",r1:".BBBBBBBBA",head:[".HSSSSSSH.",".HSKSSKSH.",".HSSSSSSH.","..HSMMSH.."],r6:"..UYWWYU..",r7:".UUUYUUUKK",r8:".SUUCUUUSK",r9:"..UUUUUU.K",p:{B:'#c4302b',A:'#9e2520',H:'#3b2416',U:'#d9a441',Y:'#c4302b',C:'#ffffff',K:'#2b2b2b',L:'#2a2f38'}},
+ citizen:{r0:"...HHHH...",r1:"..HHHHHH..",p:{H:'#5b3a1e',U:'#16a34a',L:'#475569'}}
+};
+const ROLE={police:'경찰관',nbi:'중수청 수사관',pros:{y25:'검찰청 검사',y26:'공소청 검사'},court:'판사'};
+const role=(k)=>typeof ROLE[k]==='string'?ROLE[k]:ROLE[k][mode];
+// 말풍선용 짧은 대사
+function short(k,stage,c){
+ if(k==='nbi'&&mode==='y25')return '여긴 아직 공사 중이에요!';
+ if(k==='court')return '재판은 기소된 다음이에요!';
+ if(stage==='inv'){
+  if(k==='pros'&&mode==='y26')return '저흰 이제 수사를 못 해요!';
+  if(k==='pros')return '이건 경찰 담당이에요.';
+  if(k==='nbi')return '6대 중대범죄만 맡아요.';
+  if(k==='police'&&c.big)return '이건 중수청 담당이에요!';
+ }
+ if(k==='police')return '경찰은 기소를 못 해요!';
+ if(k==='nbi')return '수사만 하고 기소는 못 해요!';
+ return '여기가 아니에요!';
+}
+function okLine(k,stage){
+ if(k==='police')return '사건 접수! 수사 시작합니다.';
+ if(k==='nbi')return '중대범죄, 저희가 맡겠습니다.';
+ if(k==='pros'&&stage==='inv')return '검찰이 직접 수사하겠습니다.';
+ if(k==='pros')return mode==='y26'?'기소 여부, 공소청이 판단합니다.':'검찰이 기소하겠습니다.';
+ return '접수했습니다!';
+}
+const POW=[
+ {id:'inv',y25:{at:'police',l:'수사'},y26:{at:'police',l:'수사'}},
+ {id:'dir',y25:{at:'pros',l:'직접 수사'},y26:{at:'nbi',l:'6대 범죄 수사'}},
+ {id:'sup',y25:{at:'pros',l:'직접 보완수사'},y26:{at:'pros',l:'보완수사 요구만'}},
+ {id:'war',y25:{at:'pros',l:'영장 청구'},y26:{at:'pros',l:'영장(신청 시)'}},
+ {id:'ind',y25:{at:'pros',l:'기소'},y26:{at:'pros',l:'기소'}},
+ {id:'tri',y25:{at:'court',l:'재판'},y26:{at:'court',l:'재판'}}
+];
+function renderPowers(anim){
+ const box=document.getElementById('powers');
+ const before={};box.querySelectorAll('.chip').forEach(c=>before[c.dataset.id]=c.getBoundingClientRect());
+ box.innerHTML=['police','nbi','pros','court'].map(k=>`<div class="pcol" id="pc-${k}"></div>`).join('');
+ if(mode==='y25')box.querySelector('#pc-nbi').innerHTML='<span class="empty">없음</span>';
+ const o=other();
+ for(const p of POW){
+  const c=document.createElement('span');c.className='chip';c.dataset.id=p.id;c.textContent=p[mode].l;
+  if(p[mode].at!==p[o].at||p[mode].l!==p[o].l)c.classList.add('chg');
+  box.querySelector('#pc-'+p[mode].at).appendChild(c);
+ }
+ if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ box.querySelectorAll('.chip').forEach((c,i)=>{const b=before[c.dataset.id];if(!b)return;const a=c.getBoundingClientRect();
+  const dx=b.left-a.left,dy=b.top-a.top;
+  if(Math.abs(dx)+Math.abs(dy)<1)return;
+  c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)',offset:.85},{transform:'none'}],{duration:900,delay:i*60,easing:'cubic-bezier(.5,0,.2,1)',fill:'backwards'});
+ });
+ box.querySelectorAll('.chip.chg').forEach(c=>c.animate([{boxShadow:'0 0 0 0 rgba(229,72,63,.8)'},{boxShadow:'0 0 0 8px rgba(229,72,63,0)'}],{duration:900,delay:900,iterations:2}));
+}
+const tmr={};
+function say(k,t,cls='',ms=2600){const b=document.querySelector('#b-'+k+' .bub');if(!b)return;b.textContent=t;b.className='bub on '+cls;clearTimeout(tmr[k]);if(ms)tmr[k]=setTimeout(()=>b.classList.remove('on'),ms);}
+function hush(){document.querySelectorAll('.bub').forEach(b=>b.classList.remove('on'));}
+const B={
+ police:{n:'경찰서',t:'1차 수사기관',c:'#34507d'},
+ nbi:{n:'중대범죄수사청',t:'행정안전부 소속',c:'#2e5e55'},
+ pros:{n:{y25:'검찰청',y26:'공소청'},t:{y25:'수사 + 기소',y26:'법무부 소속 · 기소 전담'},c:'#7a2a2a'},
+ court:{n:'법원',t:'재판',c:'#575049'}
+};
+const nm=(k)=>typeof B[k].n==='string'?B[k].n:B[k].n[mode];
+const tg=(k)=>typeof B[k].t==='string'?B[k].t:B[k].t[mode];
+
+// 오답 이유(기관 × 단계 × 시대)
+function why(k,stage,c){
+ if(k==='nbi'&&mode==='y25')return '중대범죄수사청은 2025년엔 아직 없었어요. 2026년 10월 2일에 문을 열었어요.';
+ if(k==='court')return stage==='inv'?'법원은 수사하지 않아요. 수사와 기소가 끝난 사건을 재판하는 곳이에요.':'법원은 기소하지 않아요. 기소된 사건을 재판하죠.';
+ if(stage==='inv'){
+  if(k==='pros'&&mode==='y26')return "공소청 검사는 수사를 시작할 수 없어요. 검사 직무 1호에서 '범죄수사'·'수사개시'가 빠지고 '공소의 제기 및 유지'로 바뀌었어요. (시행 후 90일까지는 공소시효 임박 등 예외적 직접수사를 허용하는 경과조치가 있어요.)";
+  if(k==='pros'&&mode==='y25')return '검찰이 직접 수사할 수 있었던 건 부패·경제 등 일부 중요 범죄였어요. 이런 일상 사건은 경찰이 수사했어요.';
+  if(k==='nbi')return '중수청은 부패·경제·방위산업·마약·내란외환·사이버범죄, 6대 중대범죄를 맡는 기관이에요. 이 사건은 그 범위가 아니에요.';
+  if(k==='police'&&c.big)return '이 사건은 6대 중대범죄에 해당해요. 2026년부터는 이런 사건을 맡도록 새로 만든 중대범죄수사청으로 가야 해요.';
+ }
+ if(stage==='ind'){
+  if(k==='police')return '경찰은 기소할 수 없어요. 수사를 마치면 사건을 검사에게 넘겨요(송치).';
+  if(k==='nbi')return '중수청은 수사기관이라 기소하지 않아요. 수사하는 곳과 기소하는 곳을 나눈 게 이번 개편의 핵심이에요.';
+ }
+ return '이 단계는 다른 기관의 일이에요.';
+}
+
+const IND={t:'who',stage:'ind',q:'누가 기소할까요?',a:{y25:['pros'],y26:['pros']},k:{y25:'검찰청이 기소했어요',y26:'기소는 공소청이 전담해요'},
+ ex:{y25:'검찰청 검사가 기소 여부를 결정하고 법정에서 공소를 유지했어요. 같은 검찰이 수사와 기소를 모두 할 수 있었죠.',
+     y26:'법무부 소속 공소청 검사가 기소 여부를 결정하고 법정에서 유죄를 입증해요. 수사는 하지 않고 기소와 공소유지를 맡아요.'}};
+
+const CASES=[
+{title:'편의점 절도',d:'CCTV에 찍힌 절도범',big:false,steps:[
+ {t:'who',stage:'inv',q:'누가 수사할까요?',a:{y25:['police'],y26:['police']},k:{y25:'일상 사건은 경찰이 수사',y26:'그대로 경찰이 수사해요'},
+  ex:{y25:'일상적인 사건은 경찰이 수사하고, 끝나면 검찰에 넘겼어요.',y26:'바뀌지 않았어요. 일상적인 사건은 지금도 경찰이 수사하고, 끝나면 공소청에 넘겨요.'}},IND]},
+{title:'상장사 회장의 수백억 횡령',d:'경제범죄 · 6대 중대범죄',big:true,steps:[
+ {t:'who',stage:'inv',q:'누가 수사할까요?',a:{y25:['pros','police'],y26:['nbi']},k:{y25:'검찰도 직접 수사할 수 있었어요',y26:'경제범죄는 중수청이 수사해요'},
+  ex:{y25:'부패·경제 같은 중요 범죄는 검찰이 직접 수사할 수 있었어요. 경찰도 수사할 수 있었고요.',y26:'경제범죄는 6대 중대범죄라서 행정안전부 소속 중대범죄수사청이 수사해요. 중수청은 이 밖에 법왜곡죄 수사도 맡아요.'}},IND]},
+{title:'공무원 뇌물 사건',d:'부패범죄 · 6대 중대범죄',big:true,steps:[
+ {t:'who',stage:'inv',q:'누가 수사할까요?',a:{y25:['pros','police'],y26:['nbi']},k:{y25:'검찰도 직접 수사할 수 있었어요',y26:'부패범죄는 중수청이 수사해요'},
+  ex:{y25:'부패범죄는 검찰이 직접 수사할 수 있는 대표적인 분야였어요. 이른바 특수수사죠.',y26:'부패범죄는 중수청이 맡아요. 검찰의 직접수사 부서(인지·합동수사부서 43곳)는 공소청이 출범하면서 없어졌어요.'}},
+ {t:'pick',sp:'court',q:'구속영장, 맞는 절차는?',
+  opts:[{k:'a',sh:'수사관이 직접 청구',l:'수사관이 판사에게 직접 영장을 청구한다',no:'영장 청구는 검사만 할 수 있어요.'},{k:'b',sh:'신청 → 검사 청구',l:'수사기관이 신청하면 검사가 판사에게 청구한다'},{k:'c',sh:'검사 스스로 청구',l:'검사가 수사기관의 신청 없이 스스로 청구한다',no:'이제 신청 없이는 청구할 수 없어요.'}],
+  a:{y25:['b','c'],y26:['b']},k:{y25:'검사가 스스로 청구할 수도 있었어요',y26:'수사기관 신청이 있어야만 청구해요'},
+  ex:{y25:'경찰 사건은 경찰이 신청하고 검사가 청구했어요. 검찰이 직접 수사하는 사건은 검사가 스스로 청구할 수도 있었어요.',y26:'이제 검사는 수사기관의 신청이 있어야만 영장을 청구할 수 있어요. 검사가 스스로 수사하지 않으니까요.'}},
+ IND]},
+{title:'음주 뺑소니',d:'블랙박스 분석이 빠진 채 송치됨',big:false,steps:[
+ {t:'who',stage:'inv',q:'누가 수사할까요?',a:{y25:['police'],y26:['police']},k:{y25:'일상 사건은 경찰이 수사',y26:'그대로 경찰이 수사해요'},
+  ex:{y25:'교통 사건은 경찰이 수사했어요.',y26:'지금도 경찰이 수사해요.'}},
+ {t:'pick',sp:'pros',q:'증거가 부족해요. 검사는?',
+  opts:[{k:'a',sh:'검사 직접 보완수사',l:'검사가 직접 블랙박스를 분석하고 증인을 조사한다 (직접 보완수사)',no:'직접 보완수사권은 폐지됐어요.'},{k:'b',sh:'경찰에 보완 요구',l:'경찰에 보완수사를 요구한다'},{k:'c',sh:'일단 기소',l:'증거가 부족해도 일단 기소한다',no:'증거 보완이 먼저예요.'}],
+  a:{y25:['a','b'],y26:['b']},k:{y25:'직접 보완수사도 할 수 있었어요',y26:'경찰에 요구만, 1개월 안에 이행'},
+  ex:{y25:'검사는 송치받은 사건을 직접 보완수사할 수도 있었고, 경찰에 보완수사를 요구할 수도 있었어요.',
+      y26:'개정 형사소송법이 검사의 직접 보완수사권을 없앴어요. 대신 보완수사를 요구하면 경찰은 거부할 수 없고 1개월 안에 마쳐야 해요(1회, 1개월 범위에서 연장 가능). 제대로 안 되면 다른 수사기관에 요구하거나 담당 수사관의 징계를 요청할 수 있어요.'}},
+ IND]},
+{title:'방위산업 납품 비리',d:'방위사업범죄 · 6대 중대범죄',big:true,steps:[
+ {t:'who',stage:'inv',q:'누가 수사할까요?',a:{y25:['pros','police'],y26:['nbi']},k:{y25:'검찰도 직접 수사할 수 있었어요',y26:'방산 비리는 중수청이 수사해요'},
+  ex:{y25:'방위사업범죄는 검찰이 직접 수사할 수 있던 분야에 들어 있었어요. 경찰도 수사할 수 있었어요.',y26:'방위산업 범죄는 6대 중대범죄예요. 중대범죄수사청이 수사하고, 기소는 공소청이 따로 판단해요.'}},IND]},
+{title:'스토킹 범죄',d:'몇 주째 이어진 위협',big:false,steps:[
+ {t:'who',stage:'inv',q:'누가 수사할까요?',a:{y25:['police'],y26:['police']},k:{y25:'일상 사건은 경찰이 수사',y26:'그대로 경찰이 수사해요'},
+  ex:{y25:'스토킹 범죄는 경찰이 수사했어요.',y26:'지금도 경찰이 수사해요. 공소청 검사는 기소 단계에서 사건을 넘겨받아요.'}},IND]}
+];
+
+let mode='y26',ci=0,si=0,score=0,tries=0,firstTry=true,log=[],at='start';
+const board=document.getElementById('board'),card=document.getElementById('card');
+
+function drawBoard(){
+ board.querySelectorAll('.bld').forEach(e=>e.remove());
+ for(const k of Object.keys(B)){
+  const b=document.createElement('button');b.className='bld';b.id='b-'+k;b.dataset.k=k;
+  const off=(k==='nbi'&&mode==='y25');
+  if(off)b.classList.add('off');
+  b.innerHTML=`<div class="pic">${ART[k](B[k].c)}${off?'':`<div class="npc">${px(SPR[k])}</div>`}<div class="bub" role="status"></div></div><span class="nm"><span class="nl"></span><span class="ns"></span></span><span class="tg"></span>`;
+  b.querySelector('.nl').textContent=nm(k);b.querySelector('.ns').textContent=k==='nbi'?'중수청':nm(k);
+  b.querySelector('.tg').textContent=off?'2026.10.2 개청 예정':tg(k);
+  b.setAttribute('aria-label',nm(k)+(off?'':' · '+role(k)));
+  b.addEventListener('click',()=>pickB(k));
+  board.appendChild(b);
+ }
+ place(at,false);
+}
+const cour=document.getElementById('cour'),flip=document.getElementById('flip');
+flip.innerHTML=`<div class="f0">${px(SPR.cour,0)}</div><div class="f1">${px(SPR.cour,1)}</div>`;
+let cx=0,cy=0,busy=false;
+function spot(k){
+ const r=board.getBoundingClientRect(),cw=cour.offsetWidth,ch=cour.offsetHeight;
+ if(k==='start'){const p=document.querySelector('#b-police .pic').getBoundingClientRect();return{x:Math.max(-cw*.2,p.left-r.left-cw*.9),y:p.bottom-r.top-ch};}
+ const p=document.querySelector('#b-'+k+' .pic').getBoundingClientRect();
+ return{x:p.left-r.left+p.width*.06,y:p.bottom-r.top-ch};
+}
+function place(k,anim){at=k;const t=spot(k);cour.style.transitionDuration='0s';cx=t.x;cy=t.y;cour.style.transform=`translate(${cx}px,${cy}px)`;}
+function walk(k,cb){
+ const t=spot(k),d=Math.hypot(t.x-cx,t.y-cy);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const dur=reduce?0:Math.min(1.4,Math.max(.25,d/320));
+ if(Math.abs(t.x-cx)>2)flip.style.transform=t.x<cx?'scaleX(-1)':'';
+ at=k;busy=true;cour.classList.toggle('walk',dur>0&&d>2);
+ cour.style.transitionDuration=dur+'s';cx=t.x;cy=t.y;cour.style.transform=`translate(${cx}px,${cy}px)`;
+ setTimeout(()=>{cour.classList.remove('walk');busy=false;cb&&cb();},dur*1000+30);
+}
+const ro=new ResizeObserver(()=>{if(!busy)place(at,false);});ro.observe(board);
+const ORDER=['police','nbi','pros','court'];
+document.addEventListener('keydown',e=>{
+ if(!CASES[ci]||card.querySelector('.stamp'))return;
+ const s=cur();if(!s||s.t!=='who'||done()||busy)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();let i=ORDER.indexOf(at);
+  i=e.key==='ArrowRight'?Math.min(3,i+1):Math.max(0,i<0?0:i-1);walk(ORDER[i]);
+ }else if((e.key==='Enter'||e.key===' ')&&ORDER.includes(at)&&!(document.activeElement&&document.activeElement.matches('button:not(.bld)'))){e.preventDefault();deliver(at);}
+});
+
+function setMode(m){
+ mode=m;document.getElementById('m25').setAttribute('aria-pressed',m==='y25');document.getElementById('m26').setAttribute('aria-pressed',m==='y26');
+ document.body.classList.remove('qm');drawBoard();renderPowers(true);intro();
+ setTimeout(()=>{if(m==='y26'){say('nbi','검찰의 직접 수사 권한을 넘겨받았습니다.','ok',3800);say('pros','이제 수사는 하지 않고 기소만 합니다.','no',3800);}
+  else say('pros','수사도 기소도 검찰이 합니다.','',3800);},950);
+}
+document.getElementById('m25').addEventListener('click',()=>setMode('y25'));
+document.getElementById('m26').addEventListener('click',()=>setMode('y26'));
+
+const era=()=>mode==='y25'?'2025년 (검찰청 시대)':'2026년 (공소청 시대)';
+const other=()=>mode==='y25'?'y26':'y25';
+function intro(){
+ ci=0;si=0;score=0;tries=0;log=[];hush();place('start',false);
+ card.innerHTML=`<h2>${mode==='y26'?'2026, 공소청 시대':'2025, 검찰청 시대'}</h2>
+ <p class="d">사건 기록을 알맞은 건물로 배달하세요. 사건 ${CASES.length}개.</p>
+ <div class="row"><button class="btn" id="go">시작</button></div>`;
+ document.getElementById('go').addEventListener('click',()=>{renderStep();});
+}
+function cur(){return CASES[ci].steps[si];}
+const isPhone=()=>matchMedia('(max-width:600px)').matches;
+function scrollCard(){const st=document.getElementById('street').offsetHeight;const y=card.getBoundingClientRect().top+scrollY-st-8;if(scrollY>y)scrollTo({top:y,behavior:'smooth'});}
+function renderStep(){
+ const c=CASES[ci],s=cur();firstTry=true;
+ const pct=Math.round(ci/CASES.length*100);
+ card.innerHTML=`<div class="meta"><span class="pill">${mode==='y25'?'2025':'2026'}</span><span>${ci+1}/${CASES.length}</span><span class="prog"><i style="width:${pct}%"></i></span><span>★ ${score}</span></div>
+ <div class="case"><div class="who-tag"><div class="face">${px(SPR.citizen)}</div><h2></h2></div><p class="d"></p></div>
+ ${s.t==='pick'?`<div class="talk"><div class="face">${px(SPR[s.sp])}</div><div class="say"><small></small><span class="q"></span></div></div>`:'<p class="q"></p>'}
+ ${s.t==='who'?'':'<div class="opts"></div>'}
+ <div class="fb" id="fb"></div>`;
+ card.querySelector('.case h2').textContent=c.title;
+ card.querySelector('.case .d').textContent=c.d;
+ card.querySelector('.q').textContent=s.q;
+ if(s.t==='pick'){card.querySelector('.talk small').textContent=role(s.sp);say(s.sp,'판단이 필요합니다.','',0);}
+ else hush();
+ if(s.t==='pick'){const o=card.querySelector('.opts');s.opts.forEach(op=>{const b=document.createElement('button');b.className='opt';b.textContent=op.sh;b.dataset.k=op.k;b.addEventListener('click',()=>pickO(op.k,b));o.appendChild(b);});}
+ setBoardActive(s.t==='who');
+ if(isPhone())scrollCard();
+}
+function setBoardActive(on){board.querySelectorAll('.bld').forEach(b=>{b.disabled=!on;});}
+function done(){return card.querySelector('#fb').classList.contains('good');}
+function pickB(k){
+ const s=cur();if(!s||s.t!=='who'||done()||busy)return;
+ hush();
+ if(at===k)deliver(k);else walk(k,()=>deliver(k));
+}
+function deliver(k){
+ const s=cur();if(s.t!=='who'||done())return;
+ const el=document.getElementById('b-'+k),npc=el.querySelector('.npc');
+ if(s.a[mode].includes(k)){
+  el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');
+  say(k,okLine(k,s.stage),'ok');document.body.classList.remove('coach');
+  good(s,`${nm(k)}(으)로 송부 완료`);
+ }else{
+  if(npc){npc.classList.remove('shake');void npc.offsetWidth;npc.classList.add('shake');}
+  else{el.classList.remove('miss');void el.offsetWidth;el.classList.add('miss');}
+  firstTry=false;say(k,short(k,s.stage,CASES[ci]),'no',3200);
+  bad(short(k,s.stage,CASES[ci]),why(k,s.stage,CASES[ci]));
+ }
+}
+function pickO(k,btn){
+ const s=cur();if(done())return;
+ if(s.a[mode].includes(k)){btn.classList.add('ok');say(s.sp,'그 절차로 진행하겠습니다.','ok');good(s,'정답');}
+ else{btn.classList.add('no');firstTry=false;
+  const msg=s.opts.find(o=>o.k===k).no||'이 시대에는 맞지 않아요.';
+  say(s.sp,'현행법상 불가능합니다.','no');bad(msg);}
+}
+function nmE(k,e){return typeof B[k].n==='string'?B[k].n:B[k].n[e];}
+function route(c,e){
+ return c.steps.map(st=>st.t==='who'?st.a[e].map(k=>k==='nbi'?'중수청':nmE(k,e)).join(' 또는 '):st.a[e].map(k=>st.opts.find(o=>o.k===k).sh).join(' 또는 ')).concat(['법원']);
+}
+function pathsHTML(c){
+ const a=route(c,'y25'),b=route(c,'y26');let n=0;
+ const row=(e,r)=>`<div class="path ${e===mode?'now':''}"><span class="yr">${e==='y25'?'2025':'2026'}</span><ol>${r.map((x,i)=>{const d=a[i]!==b[i];return (i?'<li class="ar">→</li>':'')+`<li class="${d?'diff':''}">${x}</li>`;}).join('')}</ol></div>`;
+ a.forEach((x,i)=>{if(x!==b[i])n++;});
+ return `<div class="paths"><div class="ph">같은 사건, 두 개의 길<span>${n?`달라진 단계 ${n}곳`:'달라진 단계 없음'}</span></div>${row('y25',a)}${row('y26',b)}</div>`;
+}
+function bad(t,more){const fb=card.querySelector('#fb');fb.className='fb show bad';fb.innerHTML='<b class="r">반려</b><span class="one"></span>'+(more?'<details><summary>왜요?</summary><p></p></details>':'');fb.querySelector('.one').textContent=t;if(more)fb.querySelector('details p').textContent=more;
+ if(isPhone()){fb.style.scrollMarginTop=(document.getElementById('street').offsetHeight+12)+'px';fb.scrollIntoView({behavior:'smooth',block:'nearest'});}}
+function good(s,head){
+ if(firstTry)score++;tries++;
+ const o=other(),same=JSON.stringify([...s.a[o]].sort())===JSON.stringify([...s.a[mode]].sort());
+ const fb=card.querySelector('#fb');fb.className='fb show good';
+ fb.innerHTML=`<b class="r"></b><span class="one"></span><div class="cmp"><strong></strong> <span></span></div><details><summary>자세히</summary><p></p></details><div class="row"><button class="btn" id="nx"></button></div>`;
+ fb.querySelector('.r').textContent=(firstTry?'정답 +1':'정답');
+ fb.querySelector('.one').textContent=(s.k?s.k[mode]:s.ex[mode]);
+ fb.querySelector('.cmp strong').textContent=(o==='y25'?'2025년엔':'2026년엔');
+ fb.querySelector('.cmp span').textContent=s.k?s.k[o]:'';
+ fb.querySelector('details p').textContent=s.ex[mode]+' '+(o==='y25'?'(2025년: ':'(2026년: ')+s.ex[o]+')';
+ if(!same)fb.querySelector('.cmp').classList.add('diff');
+ const last=si===CASES[ci].steps.length-1;
+ if(last)fb.querySelector('details').insertAdjacentHTML('beforebegin',pathsHTML(CASES[ci]));
+ fb.querySelector('#nx').textContent=last?'법원으로 →':'다음 →';
+ fb.querySelector('#nx').addEventListener('click',()=>{
+  if(!last){si++;renderStep();return;}
+  setBoardActive(false);fb.querySelector('#nx').disabled=true;hush();
+  walk('court',()=>{say('court','재판을 시작하겠습니다.','ok',1400);
+   setTimeout(()=>{ci++;si=0;hush();if(ci>=CASES.length)end();else{walk('start',()=>renderStep());}},1100);});
+ });
+ setBoardActive(false);
+ fb.querySelector('#nx').focus({preventScroll:true});
+ if(isPhone()){fb.style.scrollMarginTop=(document.getElementById('street').offsetHeight+12)+'px';fb.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+const QZ=[
+ {q:'2026년 10월 2일부터 범죄 수사를 시작할 수 없게 된 사람은?',o:['경찰관','중대범죄수사청 수사관','공소청 검사','특별사법경찰관'],a:2,e:"공소청 검사의 직무에서 '범죄수사'와 '수사개시'가 빠졌어요. 검사는 이제 기소와 공소유지를 맡아요."},
+ {q:'새로 생긴 중대범죄수사청은 어느 부처 소속일까요?',o:['법무부','행정안전부','대검찰청','국무조정실'],a:1,e:'중수청은 행정안전부, 공소청은 법무부 소속이에요. 수사와 기소를 다른 부처에 둔 거예요.'},
+ {q:'다음 중 중수청이 맡는 6대 중대범죄가 아닌 것은?',o:['부패범죄','마약범죄','사이버범죄','교통사고'],a:3,e:'6대 중대범죄는 부패·경제·방위산업·마약·내란외환·사이버범죄예요. 교통사고 같은 사건은 경찰이 수사해요.'},
+ {q:'경찰이 넘긴 사건에 증거가 부족해요. 공소청 검사가 할 수 있는 것은?',o:['직접 증인을 불러 조사한다','경찰에 보완수사를 요구한다','직접 압수수색을 한다','사건을 다시 수사해 결론을 낸다'],a:1,e:'개정 형사소송법으로 검사의 직접 보완수사권은 없어졌어요. 대신 경찰에 보완수사를 요구할 수 있고, 경찰은 거부할 수 없어요.'},
+ {q:'보완수사 요구를 받은 경찰은 원칙적으로 언제까지 수사를 마쳐야 할까요?',o:['1주일','1개월','3개월','기한 없음'],a:1,e:'1개월 안에 마쳐야 하고, 1회에 한해 1개월 범위에서 연장할 수 있어요.'},
+ {q:'공소청 검사가 구속영장을 청구하려면?',o:['검사 판단만으로 언제든 청구한다','수사기관의 신청이 있어야 청구한다','판사에게 직접 발부를 요청할 수 없다','경찰이 판사에게 직접 청구한다'],a:1,e:'검사가 스스로 수사하지 않으므로, 경찰 같은 수사기관이 신청해야만 검사가 판사에게 청구할 수 있어요.'},
+ {q:'검찰청 폐지 이후에도 여전히 남아 있는 논쟁의 핵심은?',o:['검사의 복장 규정','검사의 보완수사권을 어디까지 인정할지','법원의 재판 방식','경찰서 위치'],a:1,e:'폐지 쪽은 보완수사권이 직접수사의 통로가 될 수 있다고 보고, 필요하다는 쪽은 사건 핑퐁과 수사 지연을 걱정해요.'}
+];
+let qres=[];
+function quiz(i,sc){
+ document.body.classList.add('qm');
+ if(i===0)qres=[];
+ if(i>=QZ.length)return quizEnd(sc);
+ const Q=QZ[i];
+ card.innerHTML=`<div class="quiz"><div class="meta"><span class="pill">점검 퀴즈</span><span>${i+1} / ${QZ.length}</span><span>맞힌 문제 ${sc}</span></div>
+ <div class="qdots">${QZ.map((_,j)=>`<i class="${j<i?(qres[j]?'g':'b'):j===i?'on':''}"></i>`).join('')}</div>
+ <div class="stage"><div class="guide" id="gd">${px(SPR.reporter)}<span class="gname">기자단</span></div><div class="qbub" id="qb"><small>Q${i+1}</small><span class="qt"></span></div></div>
+ <div class="opts" id="qo"></div><div class="row" id="qr"></div></div>`;
+ card.querySelector('.qt').textContent=Q.q;
+ const qo=card.querySelector('#qo');let locked=false;
+ Q.o.forEach((t,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;
+  b.addEventListener('click',()=>{if(locked)return;locked=true;const ok=j===Q.a;qres[i]=ok;
+   qo.querySelectorAll('.opt').forEach((x,n)=>{if(n===Q.a)x.classList.add('ok');else if(n===j)x.classList.add('no');x.disabled=true;});
+   const qb=card.querySelector('#qb'),gd=card.querySelector('#gd');qb.className='qbub '+(ok?'ok':'no');gd.className='guide '+(ok?'ok':'no');
+   qb.insertAdjacentHTML('beforeend','<span class="vd"></span><span class="exp"></span>');
+   qb.querySelector('.vd').textContent=ok?'맞았어요!':'아쉬워요. 정답은 「'+Q.o[Q.a]+'」예요.';
+   qb.querySelector('.exp').textContent=Q.e;
+   const nb=document.createElement('button');nb.className='btn';nb.textContent=i===QZ.length-1?'결과 보기':'다음 문제 →';
+   nb.addEventListener('click',()=>quiz(i+1,sc+(ok?1:0)));card.querySelector('#qr').appendChild(nb);
+   if(isPhone())qb.scrollIntoView({behavior:'smooth',block:'start'});else nb.focus({preventScroll:true});
+  });qo.appendChild(b);});
+ card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function quizEnd(sc){
+ const n=QZ.length,msg=sc===n?'완벽해요! 검찰청 폐지 이후 무엇이 바뀌었는지 정확히 이해했어요.':sc>=5?'잘했어요! 틀린 문제만 다시 보면 핵심을 다 잡을 수 있어요.':'헷갈리는 부분이 있었네요. 게임을 한 번 더 해 보고 다시 도전해 보세요.';
+ const wrong=QZ.map((q,j)=>qres[j]?'':`<li><b></b><span></span></li>`).join('');
+ card.innerHTML=`<div class="quiz"><div class="meta"><span class="pill">점검 결과</span></div>
+ <div class="stamp">${sc} / ${n}</div>
+ <div class="stage"><div class="guide ${sc>=5?'ok':''}">${px(SPR.reporter)}<span class="gname">기자단</span></div><div class="qbub ${sc>=5?'ok':'no'}"><small>기자단</small><span class="qt"></span></div></div>
+ ${wrong?'<h3>다시 볼 내용</h3><ul class="rv"></ul>':''}
+ <div class="row"><button class="btn" id="qa">퀴즈 다시 풀기</button><button class="btn ghost" id="ga">게임 처음부터</button></div></div>`;
+ card.querySelector('.qt').textContent=msg;
+ const rv=card.querySelector('.rv');
+ if(rv)QZ.forEach((q,j)=>{if(qres[j])return;const li=document.createElement('li');li.innerHTML='<b></b><br><span></span>';li.querySelector('b').textContent=q.q;li.querySelector('span').textContent='→ '+q.o[q.a]+'. '+q.e;li.style.marginBottom='10px';rv.appendChild(li);});
+ card.querySelector('#qa').addEventListener('click',()=>quiz(0,0));
+ card.querySelector('#ga').addEventListener('click',()=>{document.body.classList.remove('qm');intro();scrollTo({top:0,behavior:'smooth'});});
+}
+function end(){
+ const total=CASES.reduce((n,c)=>n+c.steps.length,0);
+ card.innerHTML=`<div class="meta"><span class="pill">${era()}</span><span>배달 완료</span></div>
+ <div class="stamp">정답 ${score} / ${total}</div>
+ <div class="qcall"><div class="face">${px(SPR.reporter)}</div><div><b>배운 내용을 점검해 볼까요?</b><span>기자단이 내는 7문제로 핵심 변화를 확인해요.</span></div><button class="btn" id="qz">점검 퀴즈 풀기</button></div>
+ <h2>무엇이 바뀌었나, 한눈에</h2>
+ <table class="stack"><thead><tr><th>항목</th><th>2025 검찰청 시대</th><th>2026 공소청 시대</th></tr></thead><tbody>
+ <tr><td>수사 시작</td><td>경찰, 그리고 부패·경제 등 일부 중요 범죄는 검찰도 직접 수사</td><td>경찰과 중대범죄수사청만. 검사의 직무에서 '범죄수사'·'수사개시' 삭제</td></tr>
+ <tr><td>6대 중대범죄</td><td>검찰·경찰이 수사</td><td>행정안전부 소속 중대범죄수사청: 부패·경제·방위산업·마약·내란외환·사이버 (+법왜곡죄)</td></tr>
+ <tr><td>보완수사</td><td>검사가 직접 보완수사하거나 경찰에 요구</td><td>직접 보완수사권 폐지. 요구하면 경찰은 1개월 안에 이행(검사 승인 시 최대 2개월), 거부 불가</td></tr>
+ <tr><td>구속영장</td><td>검찰 직접수사 사건은 검사가 스스로 청구 가능</td><td>수사기관이 신청해야만 검사가 청구</td></tr>
+ <tr><td>기소·공소유지</td><td>검찰청 검사</td><td>법무부 소속 공소청 검사가 전담</td></tr>
+ </tbody></table>
+ <h3>아직 이어지는 논쟁</h3>
+ <div class="debate">
+  <div><b>보완수사권 폐지에 찬성하는 쪽</b>검사에게 보완수사권을 주면 이를 빌미로 수사 영역을 넓혀 사실상 직접수사가 되살아날 수 있다고 봐요.</div>
+  <div><b>보완수사권이 필요하다는 쪽</b>사건이 기관 사이를 오가며 수사가 늦어지는 '사건 핑퐁'을 걱정해요. 대한변호사협회 조사에서는 회원 88.1%가 공소청 검사에게 보완수사(요구)권이나 기소 전 조사권이 필요하다고 답했어요.</div>
+ </div>
+ <div class="row"><button class="btn" id="sw">${mode==='y26'?'2025년 모드로 다시 하기':'2026년 모드로 다시 하기'}</button><button class="btn ghost" id="re">같은 모드로 다시</button></div>
+ <div class="src">출처
+  <ul>
+   <li><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=218394">법률신문: 수사·기소 분리에 따른 형사사법체계의 중대 전환</a></li>
+   <li><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=223100">법률신문: 공소청법·중수청법 시행 준비</a></li>
+   <li><a href="https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=225903">법률신문: 공소청, 인지·합수부 43곳 폐지</a></li>
+   <li><a href="https://m.news.nate.com/view/20260731n26619">'수사·기소 완전 분리' 마무리…어떻게 달라지나</a></li>
+   <li><a href="https://supple.kr/news/cms5vaoud00251256nowz3o2z">'보완수사도 폐지' 형소법 개정안, 달라지는 점</a></li>
+   <li><a href="https://www.nocutnews.co.kr/news/6410440">노컷뉴스: 핵심은 공소청 신설…견제 기능 관건</a></li>
+   <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148972960">정책브리핑: 중수청 공식 출범</a></li>
+  </ul></div>`;
+ document.getElementById('sw').addEventListener('click',()=>setMode(other()));
+ document.getElementById('qz').addEventListener('click',()=>quiz(0,0));
+ document.getElementById('re').addEventListener('click',()=>intro());
+ setBoardActive(false);
+ document.querySelectorAll('.npc').forEach(n=>{n.classList.remove('jump');void n.offsetWidth;n.classList.add('jump');});
+ cour.classList.remove('jump');void cour.offsetWidth;cour.classList.add('jump');
+ say('court','모든 사건이 법정에 도착했습니다.','ok',4000);
+}
+const mb=(k,label,sub,cls='')=>`<div class="mb ${cls}">${ART[k](B[k].c)}${label}${sub?`<small>${sub}</small>`:''}</div>`;
+const SLIDES=[
+ {scene:()=>`<span class="tag">속보</span>${mb('pros','검찰청','2025까지','x')}<span class="ar">→</span>${mb('nbi','중수청','수사')}${mb('pros','공소청','기소')}`,
+  t:'안녕하세요! <b>공소청 기자단</b>이에요. 큰 소식이에요~ <b>2026년 10월 2일</b>, 검찰청이 문을 닫고 <b>중수청</b>과 <b>공소청</b>으로 나뉘었대요!'},
+ {scene:()=>`<span class="tag">취재</span>${mb('police','경찰서','수사')}${mb('nbi','중수청','큰 범죄 수사')}${mb('pros','공소청','기소')}${mb('court','법원','재판')}`,
+  t:'취재해 보니 <b>수사</b>는 경찰과 중수청이, <b>기소</b>(재판에 넘기기)는 공소청이, <b>재판</b>은 법원이 맡는대요.'},
+ {scene:()=>`<span class="tag">미션</span><div class="mb sp">${px(SPR.cour)}</div><span class="ar">→</span><div class="mb" style="position:relative">${ART.police(B.police.c)}<span class="ring"></span>경찰서</div>`,
+  t:'오늘 여러분은 <b>사건 배달부</b>! 위쪽 거리에서 <b>알맞은 건물을 톡 누르면</b> 배달부가 쪼르르 걸어가 사건 기록을 전해요.'},
+ {scene:()=>`<span class="tag">퀴즈</span><div class="col"><span class="fopt">수사관이 직접 청구</span><span class="fopt on">신청 → 검사 청구</span></div><span class="star">★ +1</span>`,
+  t:'중간에 질문이 나오면 <b>아래 버튼</b>에서 골라 주세요. 한 번에 맞히면 <b>★ +1</b>, 틀려도 이유를 알려 드릴게요.'},
+ {scene:()=>`<span class="tag">비교</span><div class="fmode"><span>2025 검찰청</span><span class="on">2026 공소청</span></div><div class="mb sp">${px(SPR.reporter)}</div>`,
+  t:'맨 위 버튼으로 <b>2025 ↔ 2026</b>을 바꿔 같은 사건의 길을 비교해 보세요. 다 끝나면 기자단의 <b>점검 퀴즈</b>가 기다려요!'}
+];
+let ovi=0;const ov=document.getElementById('ov');
+function ovShow(i){ovi=i;const sl=SLIDES[i];
+ document.getElementById('ovscene').innerHTML=sl.scene();
+ document.getElementById('ovq').innerHTML=sl.t;
+ document.getElementById('ovface').innerHTML=px(SPR.reporter);
+ document.getElementById('ovn').textContent=`기자단 브리핑 ${i+1} / ${SLIDES.length}`;document.querySelector('.gbub small').textContent=`공소청 기자단 · 취재노트 #${i+1}`;
+ document.getElementById('ovdots').innerHTML=SLIDES.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');
+ document.getElementById('ovprev').hidden=i===0;
+ const nx=document.getElementById('ovnext');nx.textContent=i===SLIDES.length-1?'게임 시작':'다음';nx.focus({preventScroll:true});}
+function ovOpen(){ov.hidden=false;document.body.style.overflow='hidden';ovShow(0);}
+function ovClose(start){ov.hidden=true;document.body.style.overflow='';
+ if(start&&!CASES[ci]?.steps)return;
+ if(start&&!card.querySelector('#fb')&&!card.querySelector('.stamp')&&!document.body.classList.contains('qm')){document.body.classList.add('coach');renderStep();}
+ else document.getElementById('help').focus({preventScroll:true});}
+document.getElementById('ovnext').addEventListener('click',()=>{if(ovi<SLIDES.length-1)ovShow(ovi+1);else ovClose(true);});
+document.getElementById('ovprev').addEventListener('click',()=>{if(ovi>0)ovShow(ovi-1);});
+document.getElementById('ovskip').addEventListener('click',()=>ovClose(true));
+document.getElementById('help').addEventListener('click',ovOpen);
+document.addEventListener('keydown',e=>{if(ov.hidden)return;e.stopImmediatePropagation();
+ if(e.key==='Escape')ovClose(true);else if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('ovnext').click();}else if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('ovprev').click();}},true);
+drawBoard();renderPowers(false);intro();setBoardActive(false);ovOpen();
+}
+</script>
+</body>
+</html>
